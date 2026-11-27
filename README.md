@@ -13,7 +13,7 @@
   <img alt="Status" src="https://img.shields.io/badge/status-live-brightgreen">
 </p>
 
-🎥 **[▶ Watch the demo](#demo)** — an appointment booked live on WhatsApp, end-to-end.
+🎥 **[▶ Watch the 60-second demo](https://youtube.com/shorts/2T1WsrpHt9Y)**: a patient asks a question and books an appointment on WhatsApp. Screenshots are [below](#demo).
 
 ---
 
