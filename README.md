@@ -5,6 +5,7 @@
 > with zero staff involved**), backed by a live Google Sheet.
 
 <p align="left">
+  <a href="https://github.com/Shahzain-Ali/whatsapp-ai-receptionist/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/Shahzain-Ali/whatsapp-ai-receptionist/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="Google ADK" src="https://img.shields.io/badge/Google-ADK-4285F4?logo=google&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-webhook-009688?logo=fastapi&logoColor=white">
@@ -170,6 +171,7 @@ whatsapp-ai-receptionist/
 ├── whatsapp_webhook/             # The live product entry point
 │   ├── main.py                   # FastAPI GET/POST /webhook (verify + inbound routing)
 │   └── agent_bridge.py           # ADK Runner + per-customer session (session = phone)
+├── tests/                        # Unit tests: slot logic, pending store, duplicate guardrail
 ├── Dockerfile                    # Container for deployment
 ├── requirements.txt
 └── .env.example                  # Copy → whatsapp_fte/.env and fill in your values
@@ -219,7 +221,15 @@ ngrok http 8000
 Set the ngrok HTTPS URL + your `WHATSAPP_VERIFY_TOKEN` in the Meta webhook config,
 then message your WhatsApp test number.
 
-### 5. (Optional) Debug the agent visually
+### 5. Run the tests
+```bash
+pip install pytest
+pytest -q
+```
+The tests cover slot availability, the pending-booking store and the duplicate-booking
+guardrail. They need no API keys and run on every push in GitHub Actions.
+
+### 6. (Optional) Debug the agent visually
 ```bash
 adk web --host 0.0.0.0 --port 8000
 ```
@@ -285,7 +295,7 @@ Released under the [MIT License](LICENSE) — free to use, modify, and build on.
 
 ## 👤 Author
 
-**Shahzain Ali** — AI Automation Developer (Karachi, Pakistan)
+**Shahzain Ali**, AI Automation Engineer · Founder, Agentive Solutions (Karachi, Pakistan)
 Building custom AI agents from scratch (Google ADK / OpenAI Agents SDK + MCP servers).
 
 - 🔗 LinkedIn: [linkedin.com/in/shahzain-ali1](https://linkedin.com/in/shahzain-ali1)
@@ -293,4 +303,4 @@ Building custom AI agents from scratch (Google ADK / OpenAI Agents SDK + MCP ser
 
 ---
 
-<sub>Built as a hands-on demonstration of production-grade agentic engineering with Google ADK.</sub>
+<sub>Built with Google ADK, FastAPI and the WhatsApp Cloud API.</sub>
